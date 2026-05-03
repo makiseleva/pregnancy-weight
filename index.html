@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fafaf7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Weight" />
+  <title>Pregnancy Weight</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤰</text></svg>" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main id="app">
+
+    <!-- Setup screen (shown on first run + via Settings) -->
+    <section id="setup" class="screen hidden">
+      <h1>Set up</h1>
+      <p class="lead">A few details so the app can calculate your norms. You can change these later.</p>
+
+      <form id="setup-form">
+        <label>
+          <span>Pre-pregnancy weight (kg)</span>
+          <input type="number" id="pre-weight" inputmode="decimal" step="0.1" min="30" max="200" required />
+        </label>
+
+        <label>
+          <span>Height (cm)</span>
+          <input type="number" id="height" inputmode="decimal" step="0.1" min="120" max="220" required />
+        </label>
+
+        <label>
+          <span>Last menstrual period (LMP)</span>
+          <input type="date" id="lmp" required />
+          <small>Pregnancy week is calculated from this date.</small>
+        </label>
+
+        <label>
+          <span>Due date</span>
+          <input type="date" id="due" required />
+          <small>Auto-calculated as LMP + 280 days. Edit if your doctor gave a different date.</small>
+        </label>
+
+        <div class="actions">
+          <button type="button" id="setup-cancel" class="ghost hidden">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Main screen -->
+    <section id="main" class="screen hidden">
+      <header class="topbar">
+        <div>
+          <div class="week-big" id="week-label">Week —</div>
+          <div class="week-sub" id="due-label">Due —</div>
+        </div>
+        <button id="open-settings" class="icon-btn" aria-label="Settings">⚙</button>
+      </header>
+
+      <div id="status-card" class="status-card neutral">
+        <div class="status-line" id="status-line">Add your first weight to get started.</div>
+        <div class="status-detail" id="status-detail"></div>
+      </div>
+
+      <form id="entry-form" class="entry-form">
+        <label>
+          <span>Today's weight (kg)</span>
+          <input type="number" id="weight-input" inputmode="decimal" step="0.1" min="30" max="200" placeholder="e.g. 64.5" required />
+        </label>
+        <button type="submit" class="primary big">Save weight</button>
+      </form>
+
+      <div class="chart-wrap">
+        <canvas id="chart"></canvas>
+      </div>
+
+      <section class="recent">
+        <h2>Recent entries</h2>
+        <ul id="entry-list"></ul>
+      </section>
+
+      <footer class="foot">
+        <button id="export-btn" class="ghost">Export backup</button>
+        <button id="import-btn" class="ghost">Import backup</button>
+        <input type="file" id="import-file" accept="application/json" hidden />
+      </footer>
+
+      <p class="disclaimer">
+        IOM 2009 singleton norms. This is a personal tracker, not medical advice — talk to your doctor about anything that worries you.
+      </p>
+    </section>
+
+  </main>
+
+  <script src="norms.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
