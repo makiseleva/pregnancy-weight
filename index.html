@@ -23,12 +23,12 @@
       <form id="setup-form">
         <label>
           <span>Pre-pregnancy weight (kg)</span>
-          <input type="number" id="pre-weight" inputmode="decimal" step="0.1" min="30" max="200" required />
+          <input type="text" id="pre-weight" inputmode="decimal" autocomplete="off" pattern="[0-9]+([.,][0-9]+)?" placeholder="e.g. 60.5" required />
         </label>
 
         <label>
           <span>Height (cm)</span>
-          <input type="number" id="height" inputmode="decimal" step="0.1" min="120" max="220" required />
+          <input type="text" id="height" inputmode="decimal" autocomplete="off" pattern="[0-9]+([.,][0-9]+)?" placeholder="e.g. 165" required />
         </label>
 
         <label>
@@ -68,7 +68,7 @@
       <form id="entry-form" class="entry-form">
         <label>
           <span>Today's weight (kg)</span>
-          <input type="number" id="weight-input" inputmode="decimal" step="0.1" min="30" max="200" placeholder="e.g. 64.5" required />
+          <input type="text" id="weight-input" inputmode="decimal" autocomplete="off" pattern="[0-9]+([.,][0-9]+)?" placeholder="e.g. 64.5" required />
         </label>
         <button type="submit" class="primary big">Save weight</button>
       </form>

@@ -29,6 +29,13 @@
 
   // ---------------------- Date helpers ----------------------
 
+  function parseDecimal(str) {
+    if (str == null) return NaN;
+    const cleaned = String(str).trim().replace(",", ".");
+    if (!cleaned) return NaN;
+    return parseFloat(cleaned);
+  }
+
   function todayISO() {
     const d = new Date();
     const yyyy = d.getFullYear();
@@ -90,12 +97,20 @@
 
   $("setup-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const preWeight = parseFloat($("pre-weight").value);
-    const height = parseFloat($("height").value);
+    const preWeight = parseDecimal($("pre-weight").value);
+    const height = parseDecimal($("height").value);
     const lmp = $("lmp").value;
     const due = $("due").value;
 
-    if (!preWeight || !height || !lmp || !due) return;
+    if (!preWeight || preWeight < 30 || preWeight > 200) {
+      alert("Please enter a pre-pregnancy weight between 30 and 200 kg.");
+      return;
+    }
+    if (!height || height < 120 || height > 220) {
+      alert("Please enter a height between 120 and 220 cm.");
+      return;
+    }
+    if (!lmp || !due) return;
 
     state.setup = { preWeight, height, lmp, due };
     save();
@@ -223,8 +238,11 @@
   $("entry-form").addEventListener("submit", (e) => {
     e.preventDefault();
     const input = $("weight-input");
-    const w = parseFloat(input.value);
-    if (!w || w < 30 || w > 200) return;
+    const w = parseDecimal(input.value);
+    if (!w || w < 30 || w > 200) {
+      alert("Please enter a weight between 30 and 200 kg.");
+      return;
+    }
 
     const date = todayISO();
     // If there's already an entry for today, replace it.
